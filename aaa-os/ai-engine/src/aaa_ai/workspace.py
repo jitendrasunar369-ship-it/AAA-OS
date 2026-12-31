@@ -34,7 +34,11 @@ def _workspace(path: str | Path) -> Path:
 
 def _meta(root: Path) -> Path:
     folder = root / META_DIR
+    if folder.is_symlink():
+        raise ValueError("AAA OS metadata directory must not be a symlink")
     folder.mkdir(mode=0o700, exist_ok=True)
+    if folder.resolve().parent != root:
+        raise ValueError("AAA OS metadata directory escaped the workspace")
     return folder
 
 
@@ -82,9 +86,12 @@ def apply_organise(path: str | Path) -> dict[str, Any]:
     for entry in plan:
         source = root / entry["source"]
         destination = root / entry["destination"]
+        if destination.parent.is_symlink():
+            continue
         destination.parent.mkdir(exist_ok=True)
-        # Re-check immediately before moving; never overwrite an existing file.
-        if source.is_symlink() or not source.is_file() or destination.exists():
+        # Re-check immediately before moving; never overwrite or follow symlinks.
+        if (source.is_symlink() or not source.is_file() or destination.exists()
+                or destination.parent.resolve().parent != root):
             continue
         os.rename(source, destination)
         moved.append(entry)
