@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import platform
+import sys
 import shutil
 from pathlib import Path
 
@@ -137,6 +138,8 @@ def main() -> int:
     engine.load(QUrl.fromLocalFile(str(qml_file)))
     if not engine.rootObjects():
         return 1
+    if "--smoke-test" in sys.argv:
+        return 0
     return app.exec()
 
 
