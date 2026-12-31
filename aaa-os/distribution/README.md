@@ -24,7 +24,7 @@ sudo apt install live-build debootstrap xorriso squashfs-tools   grub-pc-bin gru
 From the repository root:
 
 ```bash
-sudo ./aaa-os/distribution/build-iso.sh
+sudo bash ./aaa-os/distribution/build-iso.sh
 ```
 
 The script stages the current AI engine source into the live filesystem,
