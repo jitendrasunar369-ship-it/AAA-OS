@@ -1,0 +1,40 @@
+name: AAA AI Engine
+
+on:
+  push:
+    branches:
+      - feature/aaa-agentic-os-foundation
+    paths:
+      - "aaa-os/ai-engine/**"
+      - "Documentation/aaa-os/AI_ENGINE_FOUNDATION.md"
+      - ".github/workflows/aaa-ai-engine.yml"
+  pull_request:
+    paths:
+      - "aaa-os/ai-engine/**"
+      - "Documentation/aaa-os/AI_ENGINE_FOUNDATION.md"
+      - ".github/workflows/aaa-ai-engine.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test safe AI engine foundation
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aaa-os/ai-engine
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package
+        run: python -m pip install --no-build-isolation -e .
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test CLI
+        run: aaa-ai "system status"
