@@ -72,6 +72,10 @@ jobs:
         run: bash -n aaa-os/distribution/build-iso.sh
       - name: Validate kernel build script
         run: bash -n aaa-os/distribution/build-kernel.sh
+      - name: Validate AAA OS 0.1 shell helpers
+        run: |
+          bash -n aaa-os/scripts/check-ubuntu.sh
+          bash -n aaa-os/scripts/aaa-goose.sh
       - name: Validate distribution inputs
         run: |
           test -s aaa-os/distribution/package-lists/aaa-os.list
