@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+APP_DIR=/opt/aaa-os/ai-engine
+VENV_DIR=/var/lib/aaa-os/venv
+
+if [ ! -x "$VENV_DIR/bin/python" ]; then
+    install -d -m 0755 /var/lib/aaa-os
+    python3 -m venv --system-site-packages "$VENV_DIR"
+    "$VENV_DIR/bin/python" -m pip install --no-build-isolation --no-deps -e "$APP_DIR"
+fi
+
+exec "$VENV_DIR/bin/aaa-desktop" "$@"
