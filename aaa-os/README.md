@@ -55,3 +55,27 @@ built or boot-tested. The live session currently uses XFCE as its base and
 launches the AAA Qt application; AAA's own full desktop shell, installer,
 updater, recovery flow, hardware validation, and signed releases remain future
 milestones.
+
+## AAA OS 0.1 Ubuntu workspace layer
+
+The first Ubuntu-oriented utilities live in `aaa-os/`:
+
+```bash
+# From aaa-os/ai-engine after installing the local package in a venv:
+aaa-os-v01 health ~/AAA-test
+aaa-os-v01 preview ~/AAA-test
+aaa-os-v01 organise ~/AAA-test
+aaa-os-v01 activity ~/AAA-test
+aaa-os-v01 undo ~/AAA-test YOUR_32_CHARACTER_TOKEN
+
+# From the repository root:
+bash aaa-os/scripts/check-ubuntu.sh
+bash aaa-os/scripts/aaa-goose.sh --help
+```
+
+Start with a disposable test folder and inspect the preview before organising.
+The journal is stored inside the selected folder at `.aaa-os/`. KDE Plasma and
+Goose are reused as external projects; the readiness script does not install
+them. Manual privileged setup is documented in `aaa-os/TODO-FOR-ME.md`.
+Third-party licensing notes are in `aaa-os/LICENCES.md`; progress and test
+status are tracked in `aaa-os/PROGRESS.md`.
