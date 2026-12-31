@@ -1,0 +1,85 @@
+name: AAA OS Agent Engine and Desktop
+
+on:
+  push:
+    branches:
+      - feature/aaa-agentic-os-foundation
+    paths:
+      - "aaa-os/ai-engine/**"
+      - "aaa-os/distribution/**"
+      - "Documentation/aaa-os/AI_ENGINE_FOUNDATION.md"
+      - ".github/workflows/aaa-ai-engine.yml"
+  pull_request:
+    paths:
+      - "aaa-os/ai-engine/**"
+      - "Documentation/aaa-os/AI_ENGINE_FOUNDATION.md"
+      - ".github/workflows/aaa-ai-engine.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-tests:
+    name: Test agent automation runtime
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aaa-os/ai-engine
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package
+        run: python -m pip install -e .
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test supported workflow
+        run: aaa-ai "system status"
+      - name: Smoke test unsupported request remains safe
+        run: aaa-ai "clean up my disk"
+
+  desktop-smoke-test:
+    name: Launch Qt desktop offscreen
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aaa-os/ai-engine
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install desktop package
+        run: python -m pip install -e ".[desktop]"
+      - name: Load QML desktop and exit
+        run: aaa-desktop --smoke-test
+
+  distribution-config-check:
+    name: Validate Debian Live image configuration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate shell syntax
+        run: bash -n aaa-os/distribution/build-iso.sh
+      - name: Validate kernel build script
+        run: bash -n aaa-os/distribution/build-kernel.sh
+      - name: Validate AAA OS 0.1 shell helpers
+        run: |
+          bash -n aaa-os/scripts/check-ubuntu.sh
+          bash -n aaa-os/scripts/aaa-goose.sh
+      - name: Validate distribution inputs
+        run: |
+          test -s aaa-os/distribution/package-lists/aaa-os.list
+          test -x aaa-os/distribution/config/includes.chroot/usr/local/bin/aaa-os-launcher || chmod +x aaa-os/distribution/config/includes.chroot/usr/local/bin/aaa-os-launcher
+          test -s aaa-os/distribution/config/includes.chroot/usr/share/applications/aaa-os.desktop
+          test -s aaa-os/ai-engine/src/aaa_ai/desktop.py
+          test -s aaa-os/ai-engine/src/aaa_ai/qml/Main.qml

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=AAA OS
+Comment=AI-native desktop environment
+Exec=/usr/local/bin/aaa-os-launcher
+Icon=computer
+Terminal=false
+Categories=System;
+StartupNotify=true
