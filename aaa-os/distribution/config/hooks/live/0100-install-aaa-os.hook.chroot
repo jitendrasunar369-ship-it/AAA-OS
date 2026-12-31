@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+install -d -m 0755 /opt/aaa-os
+if [ ! -d /opt/aaa-os/ai-engine/src/aaa_ai ]; then
+    echo "AAA OS AI engine source was not staged in /opt/aaa-os/ai-engine" >&2
+    exit 1
+fi
+chmod 0755 /usr/local/bin/aaa-os-launcher
