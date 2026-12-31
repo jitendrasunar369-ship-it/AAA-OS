@@ -1,17 +1,19 @@
-# AAA OS AI Engine — Foundation 0.1
+# AAA OS Agentic AI Engine — Foundation 0.2
 
-This is the first user-space AI-engine scaffold for AAA OS. It is deliberately
-small and deterministic: it establishes the coordinator/agent/tool boundary
-before connecting a language model or granting agents broader capabilities.
+This is the first working user-space agent automation foundation for AAA OS.
+It is a small Python runtime designed to establish the architecture before
+adding a model provider or broad system permissions.
 
 ## Current capabilities
 
-- A coordinator routes a small, explicit set of system-status requests.
-- A read-only system assistant reports basic OS, architecture, Python, CPU
-  count, and root-disk capacity information.
-- Tools must be registered in an allow-list.
-- The registry rejects tools marked as non-read-only.
-- Unknown requests do not execute commands; they return the available tool list.
+- An agent registry describes available specialist agents.
+- The built-in system assistant creates a structured task plan.
+- A workflow engine tracks task states: pending, running, succeeded, failed,
+  and cancelled.
+- The automation runtime routes a small, explicit set of system-status intents.
+- Tools must be registered in an allow-list and are read-only in this release.
+- Unknown requests do not execute tools; they return available agent metadata.
+- The CLI emits structured JSON containing workflow and task results.
 
 ## Run locally
 
@@ -22,25 +24,43 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e .
 aaa-ai "system status"
+python -m unittest discover -s tests -v
 ```
 
-Run tests without third-party test dependencies:
+## Architecture
 
-```bash
-PYTHONPATH=src python -m unittest discover -s tests -v
+```text
+User request
+    |
+    v
+AutomationRuntime (intent routing)
+    |
+    v
+AgentRegistry -> specialist agent -> task plan
+    |
+    v
+WorkflowEngine (task lifecycle and results)
+    |
+    v
+ToolRegistry (explicit read-only allow-list)
+    |
+    v
+Operating-system information
 ```
 
 ## Security boundary
 
-This prototype does not invoke a shell, modify files, use sudo, or access
-remote services. Do not add arbitrary command execution as a shortcut. Future
-tools should expose narrow operations, run unprivileged, validate inputs, and
-require explicit approval for sensitive actions.
+This version does not invoke a shell, modify files, use sudo, access remote
+services, or let model output authorize tools. Only explicitly registered
+read-only handlers can run. Unsupported requests are rejected without tool
+execution. Future write-capable tools must be added through a separate
+permission and approval design, not by loosening this registry.
 
 ## Next milestones
 
-1. Add a model-provider interface and optional local Ollama adapter.
-2. Keep model output separate from tool authorization: model suggestions never
-   grant permissions.
-3. Add explicit approval states and an append-only audit event interface.
-4. Add a small UI/API service only after the core behavior and tests are stable.
+1. Add a provider-neutral model interface for planning and language responses.
+2. Validate model-generated plans against agent and tool schemas.
+3. Add user approval, scoped permissions, cancellation, and durable audit events.
+4. Add isolated worker processes and carefully scoped MCP adapters.
+5. Integrate the runtime with the AAA OS desktop service.
+6. Build and boot the Debian-based AAA OS image in QEMU.
