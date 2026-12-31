@@ -23,6 +23,9 @@ chmod 0755 "$CONFIG_DIR/includes.chroot/usr/local/bin/aaa-os-launcher"
 chmod 0755 "$CONFIG_DIR/hooks/live/0100-install-aaa-os.hook.chroot"
 
 mkdir -p "$WORK_DIR"
+rm -rf "$WORK_DIR/config"
+mkdir -p "$WORK_DIR/config"
+cp -a "$CONFIG_DIR/." "$WORK_DIR/config/"
 cd "$WORK_DIR"
 lb config noauto \
     --mode debian \
