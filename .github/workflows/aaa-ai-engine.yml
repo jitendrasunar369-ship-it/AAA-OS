@@ -70,6 +70,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate shell syntax
         run: bash -n aaa-os/distribution/build-iso.sh
+      - name: Validate kernel build script
+        run: bash -n aaa-os/distribution/build-kernel.sh
       - name: Validate distribution inputs
         run: |
           test -s aaa-os/distribution/package-lists/aaa-os.list
