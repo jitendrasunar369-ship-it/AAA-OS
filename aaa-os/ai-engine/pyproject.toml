@@ -4,17 +4,24 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aaa-os-ai-engine"
-version = "0.1.0"
-description = "Local-first, permissioned agent foundation for AAA OS"
+version = "0.2.0"
+description = "Local-first, permissioned agent foundation and desktop for AAA OS"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "AAA OS contributors" }]
 
+[project.optional-dependencies]
+desktop = ["PySide6>=6.7,<7"]
+
 [project.scripts]
 aaa-ai = "aaa_ai.cli:main"
+aaa-desktop = "aaa_ai.desktop:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+aaa_ai = ["qml/*.qml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
