@@ -31,7 +31,7 @@ The script stages the current AI engine source into the live filesystem,
 configures Debian Live, and builds an ISO under `.build/aaa-live-build`.
 The script intentionally does not write to a USB drive or install onto a disk.
 
-## First boot
+## Build the AAA OS fork kernel\n\nThe repository root is the Linux kernel source. A separate initial amd64 Debian-package build is available:\n\n```bash\nsudo apt install build-essential bc bison flex libssl-dev libelf-dev dwarves perl rsync\nbash aaa-os/distribution/build-kernel.sh\n```\n\nThis creates a kernel package with an `-aaa` version suffix. It is not yet wired into the ISO builder: first boot-test the kernel in QEMU and validate its drivers before replacing the Debian live kernel.\n\n## First boot
 
 Boot the ISO in a virtual machine first. Log into the XFCE session and launch
 **AAA OS** from the applications menu. The launcher creates an isolated Python
