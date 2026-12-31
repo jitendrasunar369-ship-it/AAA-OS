@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   test:
-    name: Test safe AI engine foundation
+    name: Test AAA OS agent automation runtime
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -33,8 +33,10 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install package
-        run: python -m pip install --no-build-isolation -e .
+        run: python -m pip install -e .
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
-      - name: Smoke test CLI
+      - name: Smoke test supported workflow
         run: aaa-ai "system status"
+      - name: Smoke test unsupported request remains safe
+        run: aaa-ai "clean up my disk"
